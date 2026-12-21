@@ -1,10 +1,4 @@
-import { createBrowserRouter, RouterProvider } from "react-router";
-
 import { CRM } from "@/components/atomic-crm/root/CRM";
-
-// Ordinary page addresses (/contacts) instead of the default hash ones
-// (/#/contacts). The host must answer every path with index.html: vercel.json.
-const router = createBrowserRouter([{ path: "*", element: <CRM /> }]);
 
 /**
  * Application entry point
@@ -37,6 +31,6 @@ const router = createBrowserRouter([{ path: "*", element: <CRM /> }]);
  *    />
  * );
  */
-const App = () => <RouterProvider router={router} />;
+const App = () => <CRM />;
 
 export default App;

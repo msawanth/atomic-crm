@@ -49,7 +49,7 @@ export default defineConfig({
       manifest: false, // Use existing manifest.json from public/
     }),
   ],
-  base: "/",
+  base: "./",
   build: {
     rolldownOptions: {
       output: {
