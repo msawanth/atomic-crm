@@ -15,7 +15,7 @@ export const CompanyEmpty = () => {
       }}
     >
       <img
-        src="./img/empty.svg"
+        src="/img/empty.svg"
         alt={translate("resources.companies.empty.title", {
           _: "No companies found",
         })}
