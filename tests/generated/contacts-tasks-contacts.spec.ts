@@ -79,6 +79,8 @@ test("the test user creates a contact at Some Company and finds it in the Contac
   await expect(row).toContainText(first);
   await expect(row).toContainText(last);
   await expect(row).toContainText("Some Company");
+  // This contact was just created and has no tasks; the row shows a task count only when nb_tasks is non-zero.
+  await expect(row).not.toContainText(/\btasks?\b/i);
 });
 
 // covers: TC-5
@@ -97,6 +99,8 @@ test("the test user opens a contact from the list, renames it, and the new name 
   await page.getByRole("link", { name: "Contacts", exact: true }).click();
   const oldRow = page.getByRole("link", { name: new RegExp(`${first} ${oldLast}`) });
   await expect(oldRow).toBeVisible();
+  // A contact this test just created has no tasks, so its row must not show a task count.
+  await expect(oldRow).not.toContainText(/\d+\s*tasks?/i);
   await oldRow.click();
   await expect(page).toHaveURL(/#\/contacts\/\d+\/show/);
   await expect(page.getByRole("heading", { name: `${first} ${oldLast}` })).toBeVisible();
@@ -121,5 +125,7 @@ test("the test user opens a contact from the list, renames it, and the new name 
   const newRow = page.getByRole("link", { name: new RegExp(`${first} ${newLast}`) });
   await expect(newRow).toBeVisible();
   await expect(newRow).toContainText(newLast);
+  // Still no tasks after the rename: a task count here means the API sent a wrong nb_tasks.
+  await expect(newRow).not.toContainText(/\d+\s*tasks?/i);
   await expect(page.getByRole("link", { name: new RegExp(`${first} ${oldLast}`) })).toHaveCount(0);
 });
