@@ -198,7 +198,7 @@ export const englishCrmMessages = {
       action: {
         back_to_deal: "Back to deal",
         create: "Create deal",
-        new: "New Deal",
+        new: "Add Deal",
       },
       field_categories: {
         misc: "Misc",
