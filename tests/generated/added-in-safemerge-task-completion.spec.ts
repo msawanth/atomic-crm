@@ -53,7 +53,7 @@ test.afterEach(async ({ request }) => {
 });
 
 // covers: TC-11
-test("the test user marks a task as done and it leaves the open Tasks list", async ({ page, request }) => {
+test("the test user marks a task as done and it stays in the Tasks list, ticked and crossed out", async ({ page, request }) => {
   const stamp = Date.now();
   const taskText = `SafeMerge task ${stamp}`;
   session = await openSupabaseSession(page, request, "/#/tasks");
@@ -69,11 +69,12 @@ test("the test user marks a task as done and it leaves the open Tasks list", asy
 
   await page.reload();
   await expect(page.getByRole("heading", { name: "Tasks" })).toBeVisible();
-  const task = page.getByText(taskText);
-  await expect(task).toBeVisible();
+  await expect(page.getByText(taskText)).toBeVisible();
   const row = page.locator("div").filter({ hasText: taskText }).filter({ has: page.getByRole("checkbox") }).last();
   const checkbox = row.getByRole("checkbox");
   await expect(checkbox).not.toBeChecked();
+  const crossedOut = page.locator(".line-through", { hasText: taskText });
+  await expect(crossedOut).toHaveCount(0);
 
   const saved = page.waitForResponse(
     (response) => response.url().includes("/rest/v1/tasks") && response.request().method() === "PATCH",
@@ -83,7 +84,19 @@ test("the test user marks a task as done and it leaves the open Tasks list", asy
   expect(response.ok()).toBeTruthy();
   expect(JSON.parse(response.request().postData() ?? "{}").done_date).toBeTruthy();
 
+  // Right after marking it done: still listed, ticked and crossed out.
+  await expect(page.getByText(taskText)).toBeVisible();
+  await expect(checkbox).toBeChecked();
+  await expect(crossedOut).toBeVisible();
+
+  // After a reload, once the tasks list has its data: still listed, ticked and crossed out.
+  const loaded = page.waitForResponse(
+    (r) => r.request().method() === "GET" && r.url().includes("/rest/v1/tasks"),
+  );
   await page.reload();
+  await loaded;
   await expect(page.getByRole("heading", { name: "Tasks" })).toBeVisible();
-  await expect(page.getByText(taskText)).toHaveCount(0);
+  await expect(page.getByText(taskText)).toBeVisible();
+  await expect(checkbox).toBeChecked();
+  await expect(crossedOut).toBeVisible();
 });
