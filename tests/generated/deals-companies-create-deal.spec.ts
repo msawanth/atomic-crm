@@ -53,7 +53,7 @@ test("the test user creates a deal and sees it on the Deals board in the chosen 
   createdDeals.push(name);
 
   await page.goto("/#/deals");
-  await page.getByRole("link", { name: "New Deal" }).click();
+  await page.getByRole("link", { name: "Add Deal" }).click();
   await expect(page).toHaveURL(/#\/deals\/create/);
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
