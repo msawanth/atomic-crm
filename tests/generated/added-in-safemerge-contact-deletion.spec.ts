@@ -87,8 +87,12 @@ test("the test user deletes a contact and it is gone from Contacts and from its 
 
   await page.getByRole("link", { name: "Companies", exact: true }).click();
   await expect(page).toHaveURL(/#\/companies/);
+  // the company card's own title is drawn from the companies list answer
+  await expect(page.getByRole("heading", { level: 6, name: companyName, exact: true })).toBeVisible();
   await page.getByText(companyName).first().click();
   await expect(page).toHaveURL(/#\/companies\/\d+\/show/);
   await expect(page.getByText(companyName).first()).toBeVisible();
+  // the show page's title is drawn from the single-company answer and must be the name this test seeded
+  await expect(page.getByRole("heading", { level: 5, name: companyName, exact: true })).toBeVisible();
   await expect(page.getByText(contactName)).toHaveCount(0);
 });
