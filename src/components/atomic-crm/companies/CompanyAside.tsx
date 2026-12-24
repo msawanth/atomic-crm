@@ -115,9 +115,9 @@ export const ContextInfo = ({ record }: { record: Company }) => {
 
   const sector = companySectors.find((s) => s.value === record.sector);
   const sectorLabel = sector?.label;
-  const translatedSizes = sizes.map((size, index) => ({
+  const translatedSizes = sizes.map((size) => ({
     ...size,
-    name: getTranslatedCompanySizeLabel(sizes[index + 1] ?? size, translate),
+    name: getTranslatedCompanySizeLabel(size, translate),
   }));
 
   return (
